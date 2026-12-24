@@ -26,9 +26,25 @@ main{max-width:760px;margin:auto;padding:16px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:22px 10px 35px;line-height:1.5}
 .notice{border-left:4px solid var(--saffron);padding:10px 12px;background:#fff8ee;border-radius:8px;color:#65451f;font-size:12px;line-height:1.5;margin-top:12px}
 .empty{padding:25px;text-align:center;color:var(--muted)}
+#language-screen{position:fixed;inset:0;z-index:20;background:linear-gradient(160deg,#078bd0,#0876bd 58%,#075b9d);color:#fff;display:flex;flex-direction:column;padding:calc(24px + env(safe-area-inset-top)) 22px calc(22px + env(safe-area-inset-bottom));overflow:auto}
+#language-screen[hidden]{display:none}.lang-status{font-size:13px;opacity:.85;margin-bottom:52px}.lang-logo{font-size:36px;margin-bottom:26px}.lang-title{font-size:28px;font-weight:800;margin:0 0 8px}.lang-subtitle{font-size:14px;opacity:.86;margin:0 0 28px}.language-options{display:grid;gap:13px}.language-option{width:100%;border:2px solid transparent;border-radius:14px;background:#fff;color:#152238;padding:15px 16px;display:flex;align-items:center;justify-content:space-between;text-align:left;font:inherit;min-height:76px;cursor:pointer}.language-option.selected{border-color:#9bd35a;box-shadow:0 0 0 2px #ffffff55}.language-name{font-weight:750;font-size:17px}.language-native{display:block;color:#87909b;font-size:14px;margin-top:3px}.language-check{background:#8bc34a;color:#17351a;border-radius:9px;padding:8px 12px;font-size:13px;font-weight:800;visibility:hidden}.language-option.selected .language-check{visibility:visible}.continue-btn{margin-top:auto;border:0;border-radius:13px;background:#061638;color:white;padding:16px;font-size:16px;font-weight:800;min-height:54px;cursor:pointer}.lang-footnote{text-align:center;font-size:11px;opacity:.75;margin:12px 0 0}
+
 </style>
 </head>
 <body>
+<section id="language-screen" aria-label="Select language">
+  <div class="lang-status">Namma Samvidhana 🇮🇳</div>
+  <div class="lang-logo">🇮🇳</div>
+  <h1 class="lang-title" id="choose-title">Select language</h1>
+  <p class="lang-subtitle" id="choose-subtitle">App will be displayed in the language you select</p>
+  <div class="language-options">
+    <button class="language-option" data-lang="kn"><span><span class="language-name">Kannada</span><span class="language-native">ಕನ್ನಡ</span></span><span class="language-check">✓ ಆಯ್ಕೆ</span></button>
+    <button class="language-option" data-lang="hi"><span><span class="language-name">Hindi</span><span class="language-native">हिन्दी</span></span><span class="language-check">✓ चुना</span></button>
+    <button class="language-option" data-lang="en"><span><span class="language-name">English</span><span class="language-native">English</span></span><span class="language-check">✓ Selected</span></button>
+  </div>
+  <button id="continue-language" class="continue-btn">Continue</button>
+  <p class="lang-footnote">Free learning for everyone • भारत का संविधान</p>
+</section>
 <header><div class="top"><div class="brand">Namma Samvidhana</div><div class="flag">🇮🇳</div></div><p id="tagline">ಭಾರತದ ಸಂವಿಧಾನವನ್ನು ಸರಳವಾಗಿ ಕಲಿಯೋಣ</p></header>
 <main>
   <div class="controls">

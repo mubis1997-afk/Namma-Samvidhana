@@ -45,7 +45,7 @@ read:"🔊 Listen",stop:"Stop",articles:[
 ["Article 368","Amendment of the Constitution","Sets out Parliament’s power and the procedure for amending the Constitution."]
 ]}
 };
-let lang="kn";let utterance=null;
+let lang="kn";let utterance=null;let chosenLang="kn";
 const $=id=>document.getElementById(id);
 function render(){
  const d=data[lang];document.documentElement.lang=lang;
@@ -61,7 +61,11 @@ function speak(text,language){
  speechSynthesis.cancel();utterance=new SpeechSynthesisUtterance(text);utterance.lang=language==="kn"?"kn-IN":language==="hi"?"hi-IN":"en-IN";speechSynthesis.speak(utterance);
 }
 $("language").addEventListener("change",e=>{lang=e.target.value;render()});
-$("search").addEventListener("input",render);render();
+$("search").addEventListener("input",render);
+function chooseLanguage(value){chosenLang=value;document.querySelectorAll(".language-option").forEach(b=>b.classList.toggle("selected",b.dataset.lang===value));}
+document.querySelectorAll(".language-option").forEach(b=>b.addEventListener("click",()=>chooseLanguage(b.dataset.lang)));
+$("continue-language").addEventListener("click",()=>{lang=chosenLang;$("language").value=lang;render();$("language-screen").hidden=true;});
+chooseLanguage("kn");render();
 let installPrompt;$("install").addEventListener("click",async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("install").hidden=true;}});
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("install").hidden=false;});
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
