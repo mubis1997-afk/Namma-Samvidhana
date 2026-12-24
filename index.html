@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b73">
+<meta name="description" content="Learn the Constitution of India in Kannada, Hindi and English.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<title>Namma Samvidhana 🇮🇳</title>
+<style>
+:root{--navy:#123b73;--blue:#1769aa;--saffron:#f28c28;--green:#16834a;--ink:#182334;--muted:#64748b;--paper:#f4f7fb;--card:#fff;--line:#e3eaf2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Kannada","Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(135deg,#123b73,#1769aa);color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-size:22px;font-weight:800}.flag{font-size:26px}
+header p{margin:8px 0 0;color:#e5efff;font-size:14px}
+main{max-width:760px;margin:auto;padding:16px}
+.controls{display:flex;gap:9px;margin:2px 0 14px}.controls select,.search{border:1px solid var(--line);background:white;border-radius:12px;padding:12px;font:inherit;color:var(--ink)}
+.controls select{min-width:118px}.search{width:100%;margin-bottom:14px}
+.hero{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px #1d35570a}
+.hero h2{margin:0 0 7px;font-size:18px}.hero p{margin:0;color:var(--muted);line-height:1.55;font-size:14px}
+.section-title{font-size:18px;margin:20px 2px 10px}
+.article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;box-shadow:0 3px 12px #1d355708}
+.article-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.num{font-weight:800;color:var(--blue);font-size:14px}.article h3{margin:4px 0 6px;font-size:17px}.article p{margin:0;color:#435166;line-height:1.55;font-size:14px}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:9px 12px;font:600 13px system-ui;cursor:pointer;background:#eaf2fb;color:var(--navy)}.btn.primary{background:var(--navy);color:white}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px 10px 35px;line-height:1.5}
+.notice{border-left:4px solid var(--saffron);padding:10px 12px;background:#fff8ee;border-radius:8px;color:#65451f;font-size:12px;line-height:1.5;margin-top:12px}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">Namma Samvidhana</div><div class="flag">🇮🇳</div></div><p id="tagline">ಭಾರತದ ಸಂವಿಧಾನವನ್ನು ಸರಳವಾಗಿ ಕಲಿಯೋಣ</p></header>
+<main>
+  <div class="controls">
+    <select id="language" aria-label="Language">
+      <option value="kn">ಕನ್ನಡ</option><option value="hi">हिन्दी</option><option value="en">English</option>
+    </select>
+    <button class="btn" id="install" hidden>Install App</button>
+  </div>
+  <section class="hero">
+    <h2 id="welcome">ನಮ್ಮ ಸಂವಿಧಾನ — ಎಲ್ಲರಿಗೂ</h2>
+    <p id="intro">ಭಾರತದ ಸಂವಿಧಾನದ ಪ್ರಮುಖ ವಿಧಿಗಳನ್ನು ಸರಳ ಭಾಷೆಯಲ್ಲಿ ತಿಳಿಯಿರಿ. ಹುಡುಕಿ, ಓದಿ ಮತ್ತು ಧ್ವನಿಯಾಗಿ ಕೇಳಿ.</p>
+    <div class="notice" id="notice">ಶೈಕ್ಷಣಿಕ ಸರಳ ವಿವರಣೆ ಮಾತ್ರ. ಇದು ಅಧಿಕೃತ ಸಂವಿಧಾನದ ಪಠ್ಯ ಅಥವಾ ಕಾನೂನು ಸಲಹೆಗೆ ಪರ್ಯಾಯವಲ್ಲ.</div>
+  </section>
+  <input class="search" id="search" type="search" placeholder="ವಿಧಿ ಅಥವಾ ವಿಷಯ ಹುಡುಕಿ…">
+  <h2 class="section-title" id="list-title">ಪ್ರಮುಖ ವಿಧಿಗಳು</h2>
+  <div id="articles"></div>
+</main>
+<footer id="footer">ಉಚಿತ ಶೈಕ್ಷಣಿಕ ಯೋಜನೆ • Offline ಓದಿಗೆ ಈ ಪುಟವನ್ನು ಒಮ್ಮೆ ತೆರೆಯಿರಿ.<br>ಪೂರ್ಣ ಮತ್ತು ಅಧಿಕೃತ ಪಠ್ಯಕ್ಕಾಗಿ ಭಾರತ ಸರ್ಕಾರದ ಪ್ರಕಟಣೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.</footer>
+<script src="app.js"></script>
+</body></html>

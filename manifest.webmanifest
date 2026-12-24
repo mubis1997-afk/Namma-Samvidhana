@@ -1,0 +1,19 @@
+{
+  "name": "Namma Samvidhana",
+  "short_name": "Samvidhana",
+  "description": "Learn the Constitution of India in Kannada, Hindi and English.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#123b73",
+  "lang": "kn",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
